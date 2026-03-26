@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: web3d-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: web3d
+      POSTGRES_USER: web3d
+      POSTGRES_PASSWORD: web3d
+    ports:
+      - "5432:5432"
+    volumes:
+      - web3d_pgdata:/var/lib/postgresql/data
+
+volumes:
+  web3d_pgdata:

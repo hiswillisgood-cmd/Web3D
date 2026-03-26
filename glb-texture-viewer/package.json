@@ -4,16 +4,31 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently -n api,front -c blue,green \"npm run dev:api\" \"npm run dev:front\"",
+    "dev:db": "docker compose up -d",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:front": "vite",
+    "dev:ar": "concurrently -n api,front -c blue,green \"npm run dev:api\" \"vite --mode ssl\"",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:seed": "tsx server/seed.ts"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/pg": "^8.20.0",
+    "@types/webxr": "^0.5.24",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.21.0",
     "typescript": "~5.9.3",
     "vite": "^8.0.1"
   },
   "dependencies": {
     "@types/three": "^0.183.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "pg": "^8.20.0",
     "three": "^0.183.2"
   }
 }

@@ -313,3 +313,69 @@ input[type="file"] {
   color: #fff;
   border-color: var(--accent);
 }
+
+/* === AR === */
+
+#btn-ar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: auto;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(74, 158, 255, 0.4);
+}
+
+#btn-ar:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+#ar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 24px;
+  pointer-events: none;
+}
+
+#ar-exit-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+}
+
+#ar-exit-btn:hover {
+  background: rgba(220, 50, 50, 0.8);
+}
+
+#ar-instructions {
+  margin-bottom: 60px;
+  padding: 12px 24px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 1s;
+}

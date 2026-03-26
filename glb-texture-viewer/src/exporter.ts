@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { renderer, scene, camera, controls } from './viewer';
 
 export function saveImage() {

@@ -3,8 +3,7 @@ import { replacePNG } from './texture';
 import { saveImage, captureMultiAngle } from './exporter';
 import { resetView, setBackgroundColor, toggleEnv, isEnvEnabled } from './viewer';
 import { products, type Product } from './data';
-
-let activeProductId: string | null = null;
+import { initAR, startARSession, stopARSession } from './ar';
 
 function hidePlaceholder() {
   const ph = document.getElementById('placeholder');
@@ -12,7 +11,6 @@ function hidePlaceholder() {
 }
 
 function setActiveProduct(id: string) {
-  activeProductId = id;
   document.querySelectorAll('.product-item').forEach((el) => {
     el.classList.toggle('active', el.getAttribute('data-id') === id);
   });
@@ -169,5 +167,33 @@ export function initUI() {
     } else if (file.name.toLowerCase().endsWith('.png')) {
       replacePNG(url);
     }
+  });
+
+  // === AR 초기화 ===
+  initARUI();
+}
+
+async function initARUI() {
+  const arBtn = document.getElementById('btn-ar') as HTMLButtonElement;
+  const arExitBtn = document.getElementById('ar-exit-btn') as HTMLButtonElement;
+
+  const status = await initAR();
+
+  if (status === 'supported') {
+    arBtn.style.display = 'flex';
+    arBtn.addEventListener('click', () => {
+      startARSession();
+    });
+  } else if (status === 'needs-https') {
+    // HTTPS 필요 안내 (개발 환경)
+    arBtn.style.display = 'flex';
+    arBtn.disabled = true;
+    arBtn.title = 'AR은 HTTPS 환경에서만 사용 가능합니다';
+    arBtn.textContent = '🔒 AR (HTTPS 필요)';
+  }
+  // 'unsupported'면 버튼 숨김 유지
+
+  arExitBtn.addEventListener('click', () => {
+    stopARSession();
   });
 }

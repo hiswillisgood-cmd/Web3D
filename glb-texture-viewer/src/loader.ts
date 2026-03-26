@@ -72,3 +72,8 @@ function fitCameraToObject(object: THREE.Object3D) {
 export function getCurrentModel(): THREE.Group | null {
   return currentModel;
 }
+
+export function cloneCurrentModel(): THREE.Group | null {
+  if (!currentModel) return null;
+  return currentModel.clone(true);
+}

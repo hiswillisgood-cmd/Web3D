@@ -9,6 +9,14 @@ export let controls: OrbitControls;
 
 let envEnabled = true;
 
+// AR용 scene 상태 저장/복원
+interface SceneState {
+  background: THREE.Color | THREE.Texture | THREE.CubeTexture | null;
+  environment: THREE.Texture | null;
+}
+
+let savedSceneState: SceneState | null = null;
+
 export function initViewer(canvas: HTMLCanvasElement) {
   // Scene
   scene = new THREE.Scene();
@@ -24,11 +32,12 @@ export function initViewer(canvas: HTMLCanvasElement) {
   );
   camera.position.set(0, 1, 3);
 
-  // Renderer
+  // Renderer (XR 호환)
   renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
     preserveDrawingBuffer: true, // PNG 저장 필수
+    alpha: true, // AR 카메라 배경 투과용
   });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -61,8 +70,8 @@ export function initViewer(canvas: HTMLCanvasElement) {
   // Resize
   window.addEventListener('resize', onResize);
 
-  // Animation loop
-  animate();
+  // XR 호환 애니메이션 루프 (setAnimationLoop 사용)
+  renderer.setAnimationLoop(animate);
 }
 
 function onResize() {
@@ -73,7 +82,6 @@ function onResize() {
 }
 
 function animate() {
-  requestAnimationFrame(animate);
   controls.update();
   renderer.render(scene, camera);
 }
@@ -99,5 +107,27 @@ export function toggleEnv(enabled: boolean) {
     roomEnv.dispose();
   } else {
     scene.environment = null;
+  }
+}
+
+// === AR 지원 함수 ===
+
+export function setControlsEnabled(enabled: boolean) {
+  controls.enabled = enabled;
+}
+
+export function saveSceneState(): SceneState {
+  savedSceneState = {
+    background: scene.background as SceneState['background'],
+    environment: scene.environment,
+  };
+  return savedSceneState;
+}
+
+export function restoreSceneState() {
+  if (savedSceneState) {
+    scene.background = savedSceneState.background;
+    scene.environment = savedSceneState.environment;
+    savedSceneState = null;
   }
 }
