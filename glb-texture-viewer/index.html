@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLB + PNG 3D Viewer</title>
+</head>
+<body>
+  <div id="app">
+    <!-- Side Panel -->
+    <aside id="panel">
+      <div>
+        <h1>3D Viewer</h1>
+        <p class="subtitle">GLB + PNG Texture Viewer</p>
+      </div>
+
+      <div>
+        <p class="section-title">Products</p>
+        <div id="product-list"></div>
+      </div>
+
+      <div>
+        <p class="section-title">Custom File</p>
+        <button class="btn" id="btn-load-glb">
+          <span>&#128230;</span> GLB 파일 열기
+        </button>
+        <input type="file" id="input-glb" accept=".glb" />
+        <button class="btn" id="btn-load-png" style="margin-top: 6px;">
+          <span>&#128444;</span> PNG 텍스처 교체
+        </button>
+        <input type="file" id="input-png" accept=".png" />
+      </div>
+
+      <div>
+        <p class="section-title">View</p>
+        <button class="btn" id="btn-reset">
+          <span>&#8634;</span> 뷰 리셋
+        </button>
+        <div class="color-row" style="margin-top: 8px;">
+          <label for="bg-color">배경색</label>
+          <input type="color" id="bg-color" value="#1a1a2e" />
+        </div>
+      </div>
+
+      <div>
+        <p class="section-title">Export</p>
+        <button class="btn btn-primary" id="btn-save">
+          <span>&#128190;</span> 이미지 저장 (PNG)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Viewer -->
+    <div id="viewer-container">
+      <canvas id="viewer-canvas"></canvas>
+      <div id="drop-overlay">GLB 또는 PNG 파일을 여기에 놓으세요</div>
+      <div id="placeholder">
+        <div class="icon">&#9649;</div>
+        <p>GLB 파일을 열거나 드래그하여 시작하세요</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
