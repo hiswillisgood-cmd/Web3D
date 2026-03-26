@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export let scene: THREE.Scene;
 export let camera: THREE.PerspectiveCamera;
 export let renderer: THREE.WebGLRenderer;
 export let controls: OrbitControls;
 
-let ambientLight: THREE.AmbientLight;
-let directionalLight: THREE.DirectionalLight;
+let envEnabled = true;
 
 export function initViewer(canvas: HTMLCanvasElement) {
   // Scene
@@ -36,16 +36,20 @@ export function initViewer(canvas: HTMLCanvasElement) {
   renderer.setPixelRatio(window.devicePixelRatio);
   renderer.setSize(container.clientWidth, container.clientHeight);
 
-  // Lighting
-  ambientLight = new THREE.AmbientLight(0xffffff, 1.0);
+  // HDRI 환경맵 (Feature 4)
+  const pmremGenerator = new THREE.PMREMGenerator(renderer);
+  const roomEnv = new RoomEnvironment();
+  const envTexture = pmremGenerator.fromScene(roomEnv).texture;
+  scene.environment = envTexture;
+  roomEnv.dispose();
+
+  // Lighting (환경맵 보조)
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
   scene.add(ambientLight);
 
-  directionalLight = new THREE.DirectionalLight(0xffffff, 2.0);
+  const directionalLight = new THREE.DirectionalLight(0xffffff, 1.0);
   directionalLight.position.set(2, 4, 3);
   scene.add(directionalLight);
-
-  const hemiLight = new THREE.HemisphereLight(0xb1e1ff, 0xb97a20, 0.5);
-  scene.add(hemiLight);
 
   // Controls
   controls = new OrbitControls(camera, canvas);
@@ -80,4 +84,20 @@ export function setBackgroundColor(color: string) {
 
 export function resetView() {
   controls.reset();
+}
+
+export function isEnvEnabled() {
+  return envEnabled;
+}
+
+export function toggleEnv(enabled: boolean) {
+  envEnabled = enabled;
+  if (enabled) {
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmremGenerator.fromScene(roomEnv).texture;
+    roomEnv.dispose();
+  } else {
+    scene.environment = null;
+  }
 }

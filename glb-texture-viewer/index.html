@@ -36,6 +36,10 @@
         <button class="btn" id="btn-reset">
           <span>&#8634;</span> 뷰 리셋
         </button>
+        <div class="toggle-row" style="margin-top: 8px;">
+          <label for="env-toggle">HDRI 환경맵</label>
+          <input type="checkbox" id="env-toggle" checked />
+        </div>
         <div class="color-row" style="margin-top: 8px;">
           <label for="bg-color">배경색</label>
           <input type="color" id="bg-color" value="#1a1a2e" />
@@ -47,6 +51,14 @@
         <button class="btn btn-primary" id="btn-save">
           <span>&#128190;</span> 이미지 저장 (PNG)
         </button>
+        <div class="capture-row" style="margin-top: 8px;">
+          <button class="btn" id="btn-capture">다각도 캡처</button>
+          <select id="capture-count">
+            <option value="4">4면</option>
+            <option value="6">6면</option>
+            <option value="8">8면</option>
+          </select>
+        </div>
       </div>
     </aside>
 

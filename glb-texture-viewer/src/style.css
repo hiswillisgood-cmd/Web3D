@@ -86,6 +86,11 @@ html, body {
   color: #fff;
 }
 
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
@@ -115,6 +120,47 @@ html, body {
   background: none;
   cursor: pointer;
   padding: 2px;
+}
+
+/* Toggle Row (HDRI) */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toggle-row label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Capture Row */
+.capture-row {
+  display: flex;
+  gap: 8px;
+}
+
+.capture-row .btn {
+  flex: 1;
+}
+
+.capture-row select {
+  width: 70px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
 }
 
 input[type="file"] {
@@ -184,7 +230,7 @@ input[type="file"] {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-height: 280px;
+  max-height: 360px;
   overflow-y: auto;
 }
 
@@ -206,10 +252,9 @@ input[type="file"] {
   background: rgba(74, 158, 255, 0.15);
 }
 
-.product-info {
+.product-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
 }
 
@@ -219,12 +264,37 @@ input[type="file"] {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  flex: 1;
 }
 
 .product-actions {
   display: flex;
   gap: 4px;
   flex-shrink: 0;
+}
+
+/* Feature 2: 텍스처 썸네일 */
+.tex-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  background: #fff;
+}
+
+/* Feature 3: 텍스처 드롭다운 */
+.tex-select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 11px;
+  cursor: pointer;
 }
 
 .btn-small {

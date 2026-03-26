@@ -1,11 +1,10 @@
 import { loadGLB } from './loader';
 import { replacePNG } from './texture';
-import { saveImage } from './exporter';
-import { resetView, setBackgroundColor } from './viewer';
+import { saveImage, captureMultiAngle } from './exporter';
+import { resetView, setBackgroundColor, toggleEnv, isEnvEnabled } from './viewer';
 import { products, type Product } from './data';
 
 let activeProductId: string | null = null;
-void activeProductId; // used in setActiveProduct
 
 function hidePlaceholder() {
   const ph = document.getElementById('placeholder');
@@ -28,15 +27,32 @@ function renderProductList() {
     item.className = 'product-item';
     item.setAttribute('data-id', product.id);
 
+    // Feature 2: 텍스처 썸네일 + Feature 3: 다중 텍스처 드롭다운
+    const hasTextures = product.textures.length > 0;
+    const firstTex = hasTextures ? product.textures[0] : null;
+
+    let textureOptions = '';
+    if (product.textures.length > 1) {
+      textureOptions = product.textures
+        .map((t, i) => `<option value="${i}">${t.name}</option>`)
+        .join('');
+    }
+
     item.innerHTML = `
-      <div class="product-info">
+      <div class="product-header">
+        ${firstTex ? `<img class="tex-thumb" src="${firstTex.url}" alt="${product.name}" />` : ''}
         <span class="product-name">${product.name}</span>
         <div class="product-actions">
           <button class="btn-small btn-load" title="모델 로드">Load</button>
           <button class="btn-small btn-tex" title="텍스처 적용">Texture</button>
         </div>
       </div>
+      ${product.textures.length > 1 ? `
+        <select class="tex-select">${textureOptions}</select>
+      ` : ''}
     `;
+
+    const texSelect = item.querySelector('.tex-select') as HTMLSelectElement | null;
 
     // 모델 로드
     item.querySelector('.btn-load')!.addEventListener('click', () => {
@@ -48,9 +64,9 @@ function renderProductList() {
 
     // 텍스처 적용
     item.querySelector('.btn-tex')!.addEventListener('click', () => {
-      if (product.textures.length > 0) {
-        replacePNG(product.textures[0]);
-      }
+      if (!hasTextures) return;
+      const idx = texSelect ? parseInt(texSelect.value) : 0;
+      replacePNG(product.textures[idx].url);
     });
 
     // 더블클릭으로 모델+텍스처 한번에
@@ -58,8 +74,9 @@ function renderProductList() {
       loadGLB(product.glb).then(() => {
         hidePlaceholder();
         setActiveProduct(product.id);
-        if (product.textures.length > 0) {
-          replacePNG(product.textures[0]);
+        if (hasTextures) {
+          const idx = texSelect ? parseInt(texSelect.value) : 0;
+          replacePNG(product.textures[idx].url);
         }
       });
     });
@@ -98,9 +115,29 @@ export function initUI() {
   const saveBtn = document.getElementById('btn-save') as HTMLButtonElement;
   saveBtn.addEventListener('click', saveImage);
 
+  // 다각도 캡처 (Feature 5)
+  const captureBtn = document.getElementById('btn-capture') as HTMLButtonElement;
+  const captureSelect = document.getElementById('capture-count') as HTMLSelectElement;
+  captureBtn.addEventListener('click', () => {
+    const count = parseInt(captureSelect.value);
+    captureBtn.disabled = true;
+    captureBtn.textContent = '캡처 중...';
+    captureMultiAngle(count).then(() => {
+      captureBtn.disabled = false;
+      captureBtn.textContent = '다각도 캡처';
+    });
+  });
+
   // 뷰 리셋
   const resetBtn = document.getElementById('btn-reset') as HTMLButtonElement;
   resetBtn.addEventListener('click', resetView);
+
+  // HDRI 환경맵 토글 (Feature 4)
+  const envToggle = document.getElementById('env-toggle') as HTMLInputElement;
+  envToggle.checked = isEnvEnabled();
+  envToggle.addEventListener('change', () => {
+    toggleEnv(envToggle.checked);
+  });
 
   // 배경색 피커
   const bgPicker = document.getElementById('bg-color') as HTMLInputElement;

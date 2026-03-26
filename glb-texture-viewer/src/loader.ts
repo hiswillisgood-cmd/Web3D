@@ -64,6 +64,9 @@ function fitCameraToObject(object: THREE.Object3D) {
   controls.minDistance = maxDim * 0.5;
   controls.maxDistance = maxDim * 10;
   controls.update();
+
+  // 현재 상태를 저장 → resetView() 시 이 위치로 복귀
+  controls.saveState();
 }
 
 export function getCurrentModel(): THREE.Group | null {
